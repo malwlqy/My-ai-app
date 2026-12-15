@@ -1,0 +1,9 @@
+{
+  "name": "my-ai-app",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "@netlify/functions": "^7.0.0"
+  }
+}
