@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#12161c" />
   <title>مساعدك الذكي — النظام الفاخر</title>
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/icon.svg" />
   <style>
     :root {
       --bg-primary: #0b0d10;
@@ -24,15 +21,11 @@
       --gold-border: rgba(201, 169, 110, 0.28);
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
-      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.45);
-      --shadow-elevated: 0 24px 56px rgba(0, 0, 0, 0.65);
       --font-family: "IBM Plex Sans Arabic", "Inter", -apple-system, sans-serif;
       --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       height: 100%;
@@ -65,7 +58,12 @@
       font-weight: 600;
       margin: 0;
       color: var(--gold-light);
-      letter-spacing: -0.01em;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
     }
 
     header button {
@@ -78,12 +76,21 @@
       font-size: 0.88rem;
       cursor: pointer;
       transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
     }
 
     header button:hover {
       border-color: var(--gold);
       color: var(--gold-light);
       background: var(--gold-subtle);
+    }
+
+    header button.muted {
+      border-color: #6e7582;
+      color: #6e7582;
     }
 
     main {
@@ -184,12 +191,9 @@
 
     form#chat button:hover {
       background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
-      box-shadow: 0 6px 20px rgba(201, 169, 110, 0.2);
     }
 
-    form#chat button:disabled {
-      opacity: 0.5;
-    }
+    form#chat button:disabled { opacity: 0.5; }
 
     dialog {
       border: 1px solid var(--border-strong);
@@ -198,13 +202,9 @@
       width: min(92vw, 480px);
       background: var(--bg-secondary);
       color: var(--text-primary);
-      box-shadow: var(--shadow-elevated);
     }
 
-    dialog::backdrop {
-      background: rgba(11, 13, 16, 0.75);
-      backdrop-filter: blur(4px);
-    }
+    dialog::backdrop { background: rgba(11, 13, 16, 0.75); }
 
     dialog label {
       display: block;
@@ -212,26 +212,16 @@
       margin: 16px 0 6px;
       color: var(--gold-light);
       text-transform: uppercase;
-      letter-spacing: 0.03em;
     }
 
     dialog input, dialog textarea {
       width: 100%;
-    }
-
-    dialog input {
       border: 1px solid var(--border-strong);
       border-radius: 4px;
       padding: 10px;
       font: inherit;
       background: var(--bg-primary);
       color: var(--text-primary);
-      direction: ltr;
-      outline: none;
-    }
-
-    dialog input:focus {
-      border-color: var(--gold);
     }
 
     .row {
@@ -260,24 +250,15 @@
       color: var(--text-secondary);
       border: 1px solid var(--border-strong) !important;
     }
-
-    .ghost:hover {
-      border-color: var(--gold) !important;
-      color: var(--text-primary);
-    }
-
-    small {
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      display: block;
-      margin-top: 6px;
-    }
   </style>
 </head>
 <body>
   <header>
     <h1>مساعدك الذكي</h1>
-    <div>
+    <div class="header-actions">
+      <button id="soundToggleBtn" type="button" title="تشغيل / كتم الصوت">
+        <span id="soundIcon">🔊</span>
+      </button>
       <button id="clearBtn" type="button">محادثة جديدة</button>
       <button id="settingsBtn" type="button">الإعدادات</button>
     </div>
@@ -295,7 +276,6 @@
       <h2 style="margin: 0 0 16px; font-size: 1.25rem; color: var(--gold-light);">الإعدادات</h2>
       <label for="endpoint">رابط الخادم الوسيط الآمن</label>
       <input id="endpoint" type="url" placeholder="/api/chat" />
-      <small>اتركه فارغاً لاستخدام خادم الموقع نفسه.</small>
       <label for="systemPrompt">تعليمات المساعد</label>
       <textarea id="systemPrompt" rows="3"></textarea>
       <div class="row">
@@ -308,6 +288,9 @@
   <script>
     const DEFAULT_PROMPT = 'أنت مساعد ذكي ودود. أجب باللغة العربية بإيجاز ووضوح.';
     const $ = (id) => document.getElementById(id);
+    
+    let isMuted = false;
+
     const store = {
       get endpoint() { return localStorage.getItem('endpoint') || ''; },
       set endpoint(v) { localStorage.setItem('endpoint', v); },
@@ -318,6 +301,37 @@
     };
 
     let history = store.history;
+
+    // محرك النطق العربي
+    function speakArabic(text) {
+      if (isMuted || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (!text || text.trim() === '') return;
+      
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ar-SA';
+      const voices = window.speechSynthesis.getVoices();
+      const arabicVoice = voices.find(v => v.lang.startsWith('ar') && (v.name.includes('Male') || v.name.includes('م') || v.name.includes('Arabic')))
+        || voices.find(v => v.lang.startsWith('ar'));
+      if (arabicVoice) utterance.voice = arabicVoice;
+      utterance.rate = 1;
+      utterance.pitch = 1;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    $('soundToggleBtn').addEventListener('click', () => {
+      isMuted = !isMuted;
+      const btn = $('soundToggleBtn');
+      const icon = $('soundIcon');
+      if (isMuted) {
+        icon.textContent = '🔇';
+        btn.classList.add('muted');
+        window.speechSynthesis.cancel();
+      } else {
+        icon.textContent = '🔊';
+        btn.classList.remove('muted');
+      }
+    });
 
     function render() {
       const box = $('messages');
@@ -363,9 +377,7 @@
         pending.textContent = data.reply;
         history.push({ role: 'assistant', text: data.reply });
         store.history = history;
-        if (typeof window.speakArabic === 'function') {
-          window.speakArabic(data.reply);
-        }
+        speakArabic(data.reply);
       } catch (err) {
         pending.remove();
         const el = addBubble('error', 'تعذر الاتصال بالخادم. يرجى المحاولة لاحقاً.');
@@ -397,6 +409,5 @@
     render();
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
   </script>
-  <script src="speaker.js"></script>
 </body>
 </html>
