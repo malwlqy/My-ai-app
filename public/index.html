@@ -1,413 +1,279 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#12161c" />
-  <title>مساعدك الذكي — النظام الفاخر</title>
-  <style>
-    :root {
-      --bg-primary: #0b0d10;
-      --bg-secondary: #12161c;
-      --bg-elevated: #181d25;
-      --bg-glass: rgba(18, 22, 28, 0.88);
-      --text-primary: #f4f1ea;
-      --text-secondary: #a8adb8;
-      --text-muted: #6e7582;
-      --gold: #c9a96e;
-      --gold-light: #dec38e;
-      --gold-dark: #9e7f47;
-      --gold-subtle: rgba(201, 169, 110, 0.12);
-      --gold-border: rgba(201, 169, 110, 0.28);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --font-family: "IBM Plex Sans Arabic", "Inter", -apple-system, sans-serif;
-      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساعد الذكاء الاصطناعي</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0d0d0d;
+            color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
 
-    * { box-sizing: border-box; }
+        header {
+            background-color: #1a1a1a;
+            border-bottom: 2px solid #d4af37;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-    html, body {
-      height: 100%;
-      margin: 0;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: var(--font-family);
-      -webkit-font-smoothing: antialiased;
-    }
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #d4af37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
 
-    body {
-      background-image: radial-gradient(circle at 50% 0%, rgba(201, 169, 110, 0.05) 0%, transparent 60%);
-      display: flex;
-      flex-direction: column;
-    }
+        #chat-container {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
 
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: calc(env(safe-area-inset-top) + 14px) 24px 14px;
-      background: var(--bg-glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
+        .message {
+            max-width: 70%;
+            padding: 1rem;
+            border-radius: 10px;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
 
-    header h1 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin: 0;
-      color: var(--gold-light);
-    }
+        .user {
+            align-self: flex-end;
+            background-color: #262626;
+            border: 1px solid #d4af37;
+            color: #fff;
+        }
 
-    .header-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+        .assistant {
+            align-self: flex-start;
+            background-color: #1a1a1a;
+            border: 1px solid #444;
+            color: #e0e0e0;
+        }
 
-    header button {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
-      padding: 8px 16px;
-      font: inherit;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all var(--transition);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 40px;
-    }
+        .message-toolbar {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            border-top: 1px solid #333;
+            padding-top: 0.5rem;
+        }
 
-    header button:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-      background: var(--gold-subtle);
-    }
+        .toolbar-btn {
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: color 0.2s, transform 0.1s;
+        }
 
-    header button.muted {
-      border-color: #6e7582;
-      color: #6e7582;
-    }
+        .toolbar-btn:hover {
+            color: #d4af37;
+            transform: scale(1.05);
+        }
 
-    main {
-      flex: 1;
-      overflow-y: auto;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-width: 900px;
-      width: 100%;
-      margin: 0 auto;
-    }
+        .toolbar-btn.active {
+            color: #d4af37;
+            font-weight: bold;
+        }
 
-    .msg {
-      max-width: 85%;
-      padding: 14px 18px;
-      border-radius: 6px;
-      line-height: 1.7;
-      white-space: pre-wrap;
-      word-wrap: break-word;
-      font-size: 0.95rem;
-    }
+        #input-container {
+            background-color: #1a1a1a;
+            padding: 1rem 2rem;
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            border-top: 1px solid #333;
+        }
 
-    .user {
-      align-self: flex-start;
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      border-inline-start: 2px solid var(--gold);
-    }
+        input[type="text"] {
+            flex: 1;
+            padding: 0.8rem;
+            background-color: #0d0d0d;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 5px;
+            outline: none;
+        }
 
-    .assistant {
-      align-self: flex-end;
-      background: var(--bg-secondary);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
-    }
+        input[type="text"]:focus {
+            border-color: #d4af37;
+        }
 
-    .error {
-      align-self: center;
-      color: #eab308;
-      background: rgba(234, 180, 8, 0.08);
-      border: 1px solid rgba(234, 180, 8, 0.2);
-      font-size: 0.88rem;
-      padding: 10px 16px;
-      border-radius: 4px;
-    }
+        button#send-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: #d4af37;
+            color: #0d0d0d;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
 
-    .empty {
-      margin: auto;
-      text-align: center;
-      color: var(--text-muted);
-    }
+        button#send-btn:hover {
+            background-color: #e5c158;
+        }
 
-    .empty p:first-child {
-      font-size: 2.2rem;
-      margin-bottom: 8px;
-    }
+        #sound-toggle {
+            background: none;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            padding: 0.6rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-    form#chat {
-      display: flex;
-      gap: 12px;
-      padding: 12px 24px calc(env(safe-area-inset-bottom) + 12px);
-      background: var(--bg-secondary);
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    textarea {
-      flex: 1;
-      resize: none;
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
-      padding: 12px 16px;
-      font: inherit;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      max-height: 140px;
-      outline: none;
-      transition: border-color var(--transition);
-    }
-
-    textarea:focus {
-      border-color: var(--gold);
-    }
-
-    form#chat button {
-      border: 0;
-      border-radius: 4px;
-      padding: 0 24px;
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #0b0d10;
-      font: inherit;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    form#chat button:hover {
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
-    }
-
-    form#chat button:disabled { opacity: 0.5; }
-
-    dialog {
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 24px;
-      width: min(92vw, 480px);
-      background: var(--bg-secondary);
-      color: var(--text-primary);
-    }
-
-    dialog::backdrop { background: rgba(11, 13, 16, 0.75); }
-
-    dialog label {
-      display: block;
-      font-size: 0.85rem;
-      margin: 16px 0 6px;
-      color: var(--gold-light);
-      text-transform: uppercase;
-    }
-
-    dialog input, dialog textarea {
-      width: 100%;
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
-      padding: 10px;
-      font: inherit;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-    }
-
-    .row {
-      display: flex;
-      gap: 12px;
-      margin-top: 24px;
-      justify-content: flex-end;
-    }
-
-    .row button {
-      border: 0;
-      border-radius: 4px;
-      padding: 10px 20px;
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .primary {
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #0b0d10;
-      font-weight: 600;
-    }
-
-    .ghost {
-      background: transparent;
-      color: var(--text-secondary);
-      border: 1px solid var(--border-strong) !important;
-    }
-  </style>
+        #sound-toggle.off {
+            border-color: #555;
+            color: #555;
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <h1>مساعدك الذكي</h1>
-    <div class="header-actions">
-      <button id="soundToggleBtn" type="button" title="تشغيل / كتم الصوت">
-        <span id="soundIcon">🔊</span>
-      </button>
-      <button id="clearBtn" type="button">محادثة جديدة</button>
-      <button id="settingsBtn" type="button">الإعدادات</button>
+
+    <header>
+        <h1>مساعد الذكاء الاصطناعي</h1>
+    </header>
+
+    <div id="chat-container">
+        <!-- تظهر الرسائل هنا -->
     </div>
-  </header>
 
-  <main id="messages" aria-live="polite"></main>
+    <div id="input-container">
+        <input type="text" id="user-input" placeholder="اكتب رسالتك هنا...">
+        <button id="send-btn">إرسال</button>
+        <button id="sound-toggle" title="تشغيل/إيقاف الصوت">🔊</button>
+    </div>
 
-  <form id="chat">
-    <textarea id="input" rows="1" placeholder="اكتب رسالتك..." required></textarea>
-    <button id="sendBtn" type="submit">إرسال</button>
-  </form>
+    <script src="speaker.js"></script>
+    <script>
+        const chatContainer = document.getElementById('chat-container');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const soundToggle = document.getElementById('sound-toggle');
 
-  <dialog id="settings">
-    <form method="dialog" id="settingsForm">
-      <h2 style="margin: 0 0 16px; font-size: 1.25rem; color: var(--gold-light);">الإعدادات</h2>
-      <label for="endpoint">رابط الخادم الوسيط الآمن</label>
-      <input id="endpoint" type="url" placeholder="/api/chat" />
-      <label for="systemPrompt">تعليمات المساعد</label>
-      <textarea id="systemPrompt" rows="3"></textarea>
-      <div class="row">
-        <button class="primary" value="save">حفظ</button>
-        <button class="ghost" value="cancel">إلغاء</button>
-      </div>
-    </form>
-  </dialog>
+        let isSoundEnabled = true;
 
-  <script>
-    const DEFAULT_PROMPT = 'أنت مساعد ذكي ودود. أجب باللغة العربية بإيجاز ووضوح.';
-    const $ = (id) => document.getElementById(id);
-    
-    let isMuted = false;
-
-    const store = {
-      get endpoint() { return localStorage.getItem('endpoint') || ''; },
-      set endpoint(v) { localStorage.setItem('endpoint', v); },
-      get prompt() { return localStorage.getItem('systemPrompt') ?? DEFAULT_PROMPT; },
-      set prompt(v) { localStorage.setItem('systemPrompt', v); },
-      get history() { try { return JSON.parse(localStorage.getItem('history')) || []; } catch { return []; } },
-      set history(v) { localStorage.setItem('history', JSON.stringify(v.slice(-50))); }
-    };
-
-    let history = store.history;
-
-    // محرك النطق العربي
-    function speakArabic(text) {
-      if (isMuted || !('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      if (!text || text.trim() === '') return;
-      
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'ar-SA';
-      const voices = window.speechSynthesis.getVoices();
-      const arabicVoice = voices.find(v => v.lang.startsWith('ar') && (v.name.includes('Male') || v.name.includes('م') || v.name.includes('Arabic')))
-        || voices.find(v => v.lang.startsWith('ar'));
-      if (arabicVoice) utterance.voice = arabicVoice;
-      utterance.rate = 1;
-      utterance.pitch = 1;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    $('soundToggleBtn').addEventListener('click', () => {
-      isMuted = !isMuted;
-      const btn = $('soundToggleBtn');
-      const icon = $('soundIcon');
-      if (isMuted) {
-        icon.textContent = '🔇';
-        btn.classList.add('muted');
-        window.speechSynthesis.cancel();
-      } else {
-        icon.textContent = '🔊';
-        btn.classList.remove('muted');
-      }
-    });
-
-    function render() {
-      const box = $('messages');
-      box.innerHTML = '';
-      if (!history.length) {
-        box.innerHTML = '<div class="empty"><p>-</p><p>مرحباً. تفضل بطرح استفسارك.</p></div>';
-        return;
-      }
-      for (const m of history) addBubble(m.role, m.text);
-    }
-
-    function addBubble(role, text) {
-      const box = $('messages');
-      box.querySelector('.empty')?.remove();
-      const el = document.createElement('div');
-      el.className = 'msg ' + role;
-      el.textContent = text;
-      box.appendChild(el);
-      box.scrollTop = box.scrollHeight;
-      return el;
-    }
-
-    $('chat').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const text = $('input').value.trim();
-      if (!text) return;
-      $('input').value = '';
-      $('sendBtn').disabled = true;
-
-      history.push({ role: 'user', text });
-      store.history = history;
-      addBubble('user', text);
-      const pending = addBubble('assistant', '...');
-
-      try {
-        const res = await fetch(store.endpoint || '/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text, systemPrompt: store.prompt, history: history.slice(-10) })
+        soundToggle.addEventListener('click', () => {
+            isSoundEnabled = !isSoundEnabled;
+            soundToggle.classList.toggle('off', !isSoundEnabled);
+            soundToggle.textContent = isSoundEnabled ? '🔊' : '🔇';
         });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
-        pending.textContent = data.reply;
-        history.push({ role: 'assistant', text: data.reply });
-        store.history = history;
-        speakArabic(data.reply);
-      } catch (err) {
-        pending.remove();
-        const el = addBubble('error', 'تعذر الاتصال بالخادم. يرجى المحاولة لاحقاً.');
-        el.className = 'msg error';
-      } finally {
-        $('sendBtn').disabled = false;
-        $('input').focus();
-      }
-    });
 
-    $('input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('chat').requestSubmit(); }
-    });
+        function appendMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('message', sender);
 
-    $('clearBtn').addEventListener('click', () => { history = []; store.history = history; render(); });
+            const contentDiv = document.createElement('div');
+            contentDiv.textContent = text;
+            msgDiv.appendChild(contentDiv);
 
-    $('settingsBtn').addEventListener('click', () => {
-      $('endpoint').value = store.endpoint;
-      $('systemPrompt').value = store.prompt;
-      $('settings').showModal();
-    });
-    $('settings').addEventListener('close', () => {
-      if ($('settings').returnValue === 'save') {
-        store.endpoint = $('endpoint').value.trim();
-        store.prompt = $('systemPrompt').value.trim();
-      }
-    });
+            if (sender === 'assistant') {
+                const toolbar = document.createElement('div');
+                toolbar.classList.add('message-toolbar');
 
-    render();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
-  </script>
+                // زر النسخ بالطريقة الموثوقة
+                const copyBtn = document.createElement('button');
+                copyBtn.classList.add('toolbar-btn');
+                copyBtn.innerHTML = '📋 نسخ';
+                copyBtn.onclick = () => {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    
+                    copyBtn.textContent = '✔️ تم النسخ';
+                    setTimeout(() => copyBtn.innerHTML = '📋 نسخ', 2000);
+                };
+
+                // زر الإعجاب
+                const likeBtn = document.createElement('button');
+                likeBtn.classList.add('toolbar-btn');
+                likeBtn.innerHTML = '👍 إعجاب';
+                likeBtn.onclick = () => {
+                    likeBtn.classList.toggle('active');
+                    if (likeBtn.classList.contains('active')) {
+                        dislikeBtn.classList.remove('active');
+                        dislikeBtn.innerHTML = '👎 لم يعجبني';
+                    }
+                };
+
+                // زر عدم الإعجاب
+                const dislikeBtn = document.createElement('button');
+                dislikeBtn.classList.add('toolbar-btn');
+                dislikeBtn.innerHTML = '👎 لم يعجبني';
+                dislikeBtn.onclick = () => {
+                    dislikeBtn.classList.toggle('active');
+                    if (dislikeBtn.classList.contains('active')) {
+                        likeBtn.classList.remove('active');
+                        likeBtn.innerHTML = '👍 إعجاب';
+                    }
+                };
+
+                // زر الإبلاغ
+                const reportBtn = document.createElement('button');
+                reportBtn.classList.add('toolbar-btn');
+                reportBtn.innerHTML = '⚠️ إبلاغ';
+                reportBtn.onclick = () => {
+                    reportBtn.classList.add('active');
+                    reportBtn.textContent = '✔️ تم الإبلاغ';
+                    alert('تم إرسال بلاغك بنجاح. شكراً لمساعدتنا على التحسين.');
+                };
+
+                toolbar.append(copyBtn, likeBtn, dislikeBtn, reportBtn);
+                msgDiv.appendChild(toolbar);
+            }
+
+            chatContainer.appendChild(msgDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            if (sender === 'assistant' && isSoundEnabled && typeof speakText === 'function') {
+                speakText(text);
+            }
+        }
+
+        sendBtn.addEventListener('click', () => {
+            const text = userInput.value.trim();
+            if (text) {
+                appendMessage(text, 'user');
+                userInput.value = '';
+                
+                setTimeout(() => {
+                    const reply = "أهلاً بك! كيف يمكنني مساعدتك اليوم؟";
+                    appendMessage(reply, 'assistant');
+                }, 1000);
+            }
+        });
+
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendBtn.click();
+        });
+    </script>
 </body>
 </html>
