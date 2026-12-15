@@ -363,6 +363,9 @@
         pending.textContent = data.reply;
         history.push({ role: 'assistant', text: data.reply });
         store.history = history;
+        if (typeof window.speakArabic === 'function') {
+          window.speakArabic(data.reply);
+        }
       } catch (err) {
         pending.remove();
         const el = addBubble('error', 'تعذر الاتصال بالخادم. يرجى المحاولة لاحقاً.');
@@ -394,6 +397,6 @@
     render();
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
   </script>
-<<script src="speaker.js"></script>
-/body>
+  <script src="speaker.js"></script>
+</body>
 </html>
