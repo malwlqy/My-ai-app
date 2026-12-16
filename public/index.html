@@ -2,32 +2,31 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>المساعد الذكي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آي تيك برو - iTech Pro</title>
   <style>
     :root {
-      /* الوضع الداكن افتراضياً */
-      --bg-primary: #0d1117;
-      --bg-secondary: #161b22;
-      --bg-hover: #1f242c;
-      --text-primary: #e6edf3;
-      --text-secondary: #8b949e;
-      --accent: #1f6feb;
-      --accent-hover: #388bfd;
-      --border: #30363d;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      --bg-primary: #131314;
+      --bg-secondary: #1e1f20;
+      --bg-hover: #282a2c;
+      --text-primary: #e3e3e3;
+      --text-secondary: #a8cab7;
+      --accent: #a8c7fa;
+      --accent-hover: #c2e7ff;
+      --border: #3c4043;
+      --text-muted: #8e9196;
     }
 
     body.light-mode {
-      --bg-primary: #f6f8fa;
-      --bg-secondary: #ffffff;
-      --bg-hover: #f0f3f6;
-      --text-primary: #1F2328;
-      --text-secondary: #656d76;
-      --accent: #276bdf;
-      --accent-hover: #2980ff;
-      --border: #d0d7de;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --bg-primary: #f8f9fa;
+      --bg-secondary: #eef1f6;
+      --bg-hover: #dce1e9;
+      --text-primary: #1e1f20;
+      --text-secondary: #444746;
+      --accent: #0b57d0;
+      --accent-hover: #0842a0;
+      --border: #c4c7c5;
+      --text-muted: #5e6368;
     }
 
     * { box-sizing: border-box; }
@@ -37,558 +36,337 @@
       margin: 0;
       background-color: var(--bg-primary);
       color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Google Sans', Roboto, Helvetica, Arial, sans-serif;
       overflow: hidden;
-      transition: background-color 0.2s, color 0.2s;
-    }
-
-    .app-shell {
-      display: flex;
-      height: 100vh;
-      overflow: hidden;
-    }
-
-    /* القائمة الجانبية للتاريخ */
-    #sidebar {
-      width: 260px;
-      background: var(--bg-secondary);
-      border-inline-end: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      height: 100%;
-      transition: margin-inline-start 0.2s;
-      z-index: 10;
     }
 
-    #sidebar.hidden {
-      margin-inline-start: -260px;
-    }
-
-    .sidebar-header {
-      padding: 1rem;
-      font-weight: 600;
-      font-size: 0.9rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .history-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 0.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .history-item {
-      padding: 0.6rem 0.8rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: background-color 0.15s;
-    }
-
-    .history-item:hover {
-      background: var(--bg-hover);
-      color: var(--text-primary);
-    }
-
-    /* منطقة الدردشة الرئيسية */
-    .main-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      min-width: 0;
-      background: var(--bg-primary);
-    }
-
+    /* Header Styling */
     header {
-      height: 56px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 1rem;
       background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
     }
 
-    .header-group {
+    .brand-area {
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
 
-    button.icon-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-secondary);
-      padding: 0.5rem;
-      border-radius: 6px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.15s;
-    }
-
-    button.icon-btn:hover {
-      background: var(--bg-hover);
+    .brand-title {
+      font-weight: bold;
+      font-size: 1.1rem;
       color: var(--text-primary);
     }
 
-    main {
+    .badge-new {
+      background: var(--accent);
+      color: var(--bg-primary);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-sub {
+      background: var(--accent);
+      color: var(--bg-primary);
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Main Content Area */
+    .content-area {
       flex: 1;
-      overflow-y: auto;
-      padding: 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      max-width: 768px;
-      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .view {
+      display: none;
+      height: 100%;
+      flex-direction: column;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* Chat View */
+    #chat-view, #tasks-view {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+
+    /* Footer Navigation */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      display: flex;
+      justify-content: space-around;
+      flex-shrink: 0;
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.5rem 1.5rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    .nav-tab.active {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      font-weight: bold;
+    }
+
+    /* Chat Elements */
+    #messages {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 800px;
       margin: 0 auto;
+      width: 100%;
     }
 
     .msg {
-      max-width: 85%;
-      padding: 1rem;
-      border-radius: 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      max-width: 80%;
       line-height: 1.5;
-      font-size: 0.95rem;
     }
 
-    .user {
-      align-self: flex-end;
-      background-color: var(--bg-hover);
-      color: var(--text-primary);
-      border-bottom-right-radius: 4px;
-      border: 1px solid var(--border);
-    }
+    .user { align-self: flex-end; background: var(--bg-hover); }
+    .assistant { align-self: flex-start; background: var(--border); }
 
-    .assistant {
-      align-self: flex-start;
-      background-color: var(--bg-secondary);
-      color: var(--text-primary);
-      border-radius: 1rem 1rem 1rem 4px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .message-toolbar {
-      display: flex;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-      padding-top: 0.5rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-    }
-
-    .toolbar-btn {
-      background: none;
-      border: none;
-      color: var(--text-secondary);
-      cursor: pointer;
-      padding: 0.2rem 0.4rem;
-      border-radius: 4px;
-      transition: color 0.15s, background-color 0.15s;
-    }
-
-    .toolbar-btn:hover {
-      color: var(--text-primary);
-      background: var(--bg-hover);
-    }
-
-    .toolbar-btn.active {
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    /* منطقة الإدخال */
-    #chat-form-container {
-      padding: 1rem;
-      background: var(--bg-primary);
-    }
-
-    .input-wrapper {
-      max-width: 768px;
+    .input-container {
+      max-width: 800px;
       margin: 0 auto;
+      width: 100%;
+      padding: 1rem 0;
       display: flex;
-      align-items: flex-end;
       gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    input[type="text"], textarea {
+      flex: 1;
       background: var(--bg-secondary);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.5rem;
-      box-shadow: var(--shadow);
-    }
-
-    textarea#input {
-      flex: 1;
-      background: transparent;
-      border: none;
+      border-radius: 24px;
+      padding: 0.75rem 1.5rem;
       color: var(--text-primary);
-      padding: 0.5rem 0.75rem;
-      resize: none;
-      max-height: 150px;
-      font-family: inherit;
-      font-size: 0.95rem;
       outline: none;
     }
 
-    textarea#input::placeholder { color: var(--text-secondary); }
-
-    button#sendBtn {
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.15s;
-    }
-
-    button#sendBtn:hover { background: var(--accent-hover); }
-    button#sendBtn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    /* Dialogs */
-    dialog {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      width: min(92vw, 450px);
+    button.icon-btn, button.action-btn {
       background: var(--bg-secondary);
-      color: var(--text-primary);
-      box-shadow: var(--shadow);
-    }
-
-    dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 500;
-      margin: 1rem 0 0.5rem;
-      color: var(--text-secondary);
-    }
-
-    select, input {
-      width: 100%;
-      padding: 0.6rem;
-      border-radius: 6px;
       border: 1px solid var(--border);
-      background: var(--bg-primary);
       color: var(--text-primary);
-      font: inherit;
-    }
-
-    .actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.5rem;
-      margin-top: 1.5rem;
-    }
-
-    .actions button {
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--bg-hover);
-      color: var(--text-primary);
+      border-radius: 24px;
+      padding: 0.75rem 1rem;
       cursor: pointer;
     }
 
-    .actions button.primary {
+    button.icon-btn.active {
       background: var(--accent);
-      color: white;
-      border: none;
+      color: var(--bg-primary);
+      border-color: var(--accent);
+    }
+
+    button.action-btn {
+      background: var(--accent);
+      color: var(--bg-primary);
+      border-color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* Tasks Elements */
+    #tasks-view {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .task-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
   </style>
 </head>
 <body>
 
-  <div class="app-shell">
-    <!-- قائمة السجل -->
-    <aside id="sidebar">
-      <div class="sidebar-header" id="txt-history">سجل المحادثات</div>
-      <div class="history-list" id="historyList"></div>
-    </aside>
+  <!-- Header -->
+  <header>
+    <div class="brand-area">
+      <span class="brand-title">آي تيك برو</span>
+      <span class="badge-new">الاصدار الجديد</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-sub" onclick="alert('تم الاشتراك بنجاح!')">اشتراك</button>
+      <button class="icon-btn" onclick="toggleTheme()">🌓</button>
+      <button class="icon-btn" onclick="openSettings()">⚙️</button>
+    </div>
+  </header>
 
-    <!-- واجهة المحادثة الرئيسية -->
-    <div class="main-area">
-      <header>
-        <div class="header-group">
-          <button id="toggleSidebarBtn" class="icon-btn" title="تبديل القائمة">☰</button>
-          <span style="font-weight: 600; font-size: 1rem;" id="txt-title">المساعد الذكي</span>
-        </div>
-
-        <div class="header-group">
-          <button id="soundToggleBtn" class="icon-btn" title="تشغيل / كتم الصوت">🔊</button>
-          <button id="themeToggleBtn" class="icon-btn" title="تبديل المظهر">🌓</button>
-          <button id="newChatBtn" class="icon-btn" title="محادثة جديدة">+</button>
-          <button id="settingsBtn" class="icon-btn" title="الإعدادات">⚙️</button>
-        </div>
-      </header>
-
-      <main id="messages" aria-live="polite"></main>
-
-      <div id="chat-form-container">
-        <form id="chat" class="input-wrapper">
-          <textarea id="input" rows="1"></textarea>
-          <button id="sendBtn" type="submit" title="إرسال">➤</button>
-        </form>
+  <!-- Main Content -->
+  <div class="content-area">
+    
+    <!-- Chat View -->
+    <div id="chat-view" class="view active">
+      <div id="messages">
+        <div class="msg assistant">مرحباً بك في آي تيك برو الجديد. كيف يمكنني مساعدتك؟</div>
+      </div>
+      <div class="input-container">
+        <button id="voiceToggle" class="icon-btn" onclick="toggleVoice()">🔊</button>
+        <input type="text" id="userInput" placeholder="اكتب رسالتك هنا..." />
+        <button class="action-btn" onclick="sendMessage()">إرسال</button>
       </div>
     </div>
+
+    <!-- Tasks View -->
+    <div id="tasks-view" class="view">
+      <h3>قائمة المهام</h3>
+      <div class="input-container">
+        <input type="text" id="taskInput" placeholder="أضف مهمة جديدة..." />
+        <button class="action-btn" onclick="addTask()">إضافة</button>
+      </div>
+      <div id="taskList"></div>
+    </div>
+
   </div>
 
-  <!-- الإعدادات -->
-  <dialog id="settingsDialog">
-    <h3 style="margin: 0; font-size: 1.1rem;" id="txt-settings">الإعدادات</h3>
-    
-    <label id="txt-lang-label">لغة الواجهة والصوت</label>
-    <select id="langSelect">
-      <option value="ar">العربية (Arabic)</option>
-      <option value="en">English</option>
-      <option value="fr">Français</option>
-      <option value="es">Español</option>
-      <option value="ru">Русский</option>
-    </select>
-
-    <label id="txt-theme-label">مظهر التطبيق</label>
-    <select id="themeSelect">
-      <option value="dark">الوضع الداكن</option>
-      <option value="light">الوضع الفاتح</option>
-    </select>
-
-    <label id="txt-user-label">اسم المستخدم</label>
-    <input type="text" id="userNameInput" />
-
-    <div class="actions">
-      <button id="closeSettingsBtn">إلغاء</button>
-      <button id="saveSettingsBtn" class="primary">حفظ</button>
-    </div>
-  </dialog>
+  <!-- Footer Navigation -->
+  <footer>
+    <button class="nav-tab active" onclick="switchView('chat', this)">
+      <span>💬</span> محادثة
+    </button>
+    <button class="nav-tab" onclick="switchView('tasks', this)">
+      <span>📋</span> مهام
+    </button>
+  </footer>
 
   <script>
-    const translations = {
-      ar: { history: "سجل المحادثات", title: "المساعد الذكي", settings: "الإعدادات", lang: "لغة الواجهة والصوت", theme: "مظهر التطبيق", user: "اسم المستخدم", newChat: "+ محادثة جديدة", placeholder: "اكتب رسالتك هنا...", copy: "نسخ", copied: "تم", speak: "نطق", like: "إعجاب", dislike: "لم يعجبني", report: "بلاغ", dark: "الوضع الداكن", light: "الوضع الفاتح", save: "حفظ", cancel: "إلغاء" },
-      en: { history: "Chat History", title: "Smart Assistant", settings: "Settings", lang: "Interface & Audio Language", theme: "App Theme", user: "User Name", newChat: "+ New Chat", placeholder: "Type your message here...", copy: "Copy", copied: "Copied", speak: "Speak", like: "Like", dislike: "Dislike", report: "Report", dark: "Dark Mode", light: "Light Mode", save: "Save", cancel: "Cancel" },
-      fr: { history: "Historique", title: "Assistant Intelligent", settings: "Paramètres", lang: "Langue", theme: "Thème", user: "Utilisateur", newChat: "+ Nouvelle", placeholder: "Écrivez votre message...", copy: "Copier", copied: "Copié", speak: "Parler", like: "Aimer", dislike: "Je n'aime pas", report: "Signaler", dark: "Sombre", light: "Clair", save: "Enregistrer", cancel: "Annuler" },
-      es: { history: "Historial", title: "Asistente Inteligente", settings: "Ajustes", lang: "Idioma", theme: "Tema", user: "Nombre", newChat: "+ Nueva", placeholder: "Escribe tu mensaje...", copy: "Copiar", copied: "Copiado", speak: "Hablar", like: "Me gusta", dislike: "No me gusta", report: "Reportar", dark: "Oscuro", light: "Claro", save: "Guardar", cancel: "Cancelar" },
-      ru: { history: "История", title: "Умный помощник", settings: "Настройки", lang: "Язык", theme: "Тема", user: "Имя", newChat: "+ Новый чат", placeholder: "Введите сообщение...", copy: "Копировать", copied: "Скопировано", speak: "Озвучить", like: "Нравится", dislike: "Не нравится", report: "Жалоба", dark: "Темная", light: "Светлая", save: "Сохранить", cancel: "Отмена" }
-    };
+    let isVoiceEnabled = true;
 
-    let currentLang = localStorage.getItem('app_lang') || 'ar';
-    let isMuted = false;
-    let historySessions = JSON.parse(localStorage.getItem('chat_history') || '[]');
+    // View Switching
+    function switchView(viewName, btnElement) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      
+      document.getElementById(`${viewName}-view`).classList.add('active');
+      if (btnElement) btnElement.classList.add('active');
+    }
 
-    // إدارة النطق
-    const langVoiceMap = { ar: 'ar-SA', en: 'en-US', fr: 'fr-FR', es: 'es-ES', ru: 'ru-RU' };
-    
+    // Theme Toggle
+    function toggleTheme() {
+      document.body.classList.toggle('light-mode');
+    }
+
+    // Settings Placeholder
+    function openSettings() {
+      alert("شاشة الإعدادات (يمكنك تخصيص اللغة والمظهر هنا لاحقاً)");
+    }
+
+    // Voice Toggle
+    function toggleVoice() {
+      isVoiceEnabled = !isVoiceEnabled;
+      const btn = document.getElementById('voiceToggle');
+      btn.classList.toggle('active', isVoiceEnabled);
+      btn.textContent = isVoiceEnabled ? '🔊' : '🔇';
+    }
+
+    // Speak Function
     function speak(text) {
-      if (isMuted || !('speechSynthesis' in window)) return;
+      if (!isVoiceEnabled || !('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
-      
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = langVoiceMap[currentLang] || 'ar-SA';
-      utterance.rate = 1.0;
-      
-      // اختيار صوت ملائم إذا أمكن
-      const voices = window.speechSynthesis.getVoices();
-      const preferredVoice = voices.find(v => v.lang.startsWith(currentLang)) || voices[0];
-      if (preferredVoice) utterance.voice = preferredVoice;
-
-      window.speechSynthesis.speak(utterance);
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ar-SA';
+      window.speechSynthesis.speak(u);
     }
 
-    // إدارة الثيم (مظهر التطبيق)
-    function applyTheme(theme) {
-      if (theme === 'light') {
-        document.body.classList.add('light-mode');
-      } else {
-        document.body.classList.remove('light-mode');
-      }
-      localStorage.setItem('app_theme', theme);
-    }
-
-    // إدارة اللغة
-    function applyLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem('app_lang', lang);
-      document.documentElement.lang = lang;
-      document.documentElement.dir = (lang === 'ar' || lang === 'ru') ? 'rtl' : 'ltr';
-
-      const t = translations[lang];
-      document.getElementById('txt-history').textContent = t.history;
-      document.getElementById('txt-title').textContent = t.title;
-      document.getElementById('txt-settings').textContent = t.settings;
-      document.getElementById('txt-lang-label').textContent = t.lang;
-      document.getElementById('txt-theme-label').textContent = t.theme;
-      document.getElementById('txt-user-label').textContent = t.user;
-      document.getElementById('input').placeholder = t.placeholder;
-      document.getElementById('saveSettingsBtn').textContent = t.save;
-      document.getElementById('closeSettingsBtn').textContent = t.cancel;
-
-      // تحديث النصوص في الرسائل الحالية
-      document.querySelectorAll('.msg.assistant').forEach(msg => {
-        updateMessageToolbarText(msg, t);
-      });
-    }
-
-    function updateMessageToolbarText(msgDiv, t) {
-      const toolbar = msgDiv.querySelector('.message-toolbar');
-      if (!toolbar) return;
-      
-      const text = msgDiv.dataset.text;
-      toolbar.innerHTML = '';
-      
-      // زر النسخ
-      const copyBtn = document.createElement('button');
-      copyBtn.className = 'toolbar-btn';
-      copyBtn.innerHTML = '📋 ' + t.copy;
-      copyBtn.onclick = () => {
-        navigator.clipboard.writeText(text);
-        copyBtn.textContent = '✓ ' + t.copied;
-        setTimeout(() => copyBtn.innerHTML = '📋 ' + t.copy, 2000);
-      };
-
-      // زر النطق
-      const speakBtn = document.createElement('button');
-      speakBtn.className = 'toolbar-btn';
-      speakBtn.innerHTML = '🔊 ' + t.speak;
-      speakBtn.onclick = () => speak(text);
-
-      // أزرار التفاعل
-      const likeBtn = document.createElement('button');
-      likeBtn.className = 'toolbar-btn';
-      likeBtn.innerHTML = '👍 ' + t.like;
-      likeBtn.onclick = () => { likeBtn.classList.toggle('active'); dislikeBtn.classList.remove('active'); };
-
-      const dislikeBtn = document.createElement('button');
-      dislikeBtn.className = 'toolbar-btn';
-      dislikeBtn.innerHTML = '👎 ' + t.dislike;
-      dislikeBtn.onclick = () => { dislikeBtn.classList.toggle('active'); likeBtn.classList.remove('active'); };
-
-      const reportBtn = document.createElement('button');
-      reportBtn.className = 'toolbar-btn';
-      reportBtn.innerHTML = '⚠️ ' + t.report;
-      reportBtn.onclick = () => alert('تم إرسال البلاغ.');
-
-      toolbar.append(copyBtn, speakBtn, likeBtn, dislikeBtn, reportBtn);
-    }
-
-    // رسم الرسائل
-    function appendMessage(text, role) {
-      const box = document.getElementById('messages');
-      const msgDiv = document.createElement('div');
-      msgDiv.className = `msg ${role}`;
-      msgDiv.dataset.text = text;
-
-      const content = document.createElement('div');
-      content.textContent = text;
-      msgDiv.appendChild(content);
-
-      if (role === 'assistant') {
-        updateMessageToolbarText(msgDiv, translations[currentLang]);
-        speak(text);
-      }
-
-      box.appendChild(msgDiv);
-      box.scrollTop = box.scrollHeight;
-    }
-
-    // معالجة الإرسال
-    document.getElementById('chat').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = document.getElementById('input');
+    // Send Message
+    function sendMessage() {
+      const input = document.getElementById('userInput');
       const text = input.value.trim();
       if (!text) return;
 
-      appendMessage(text, 'user');
+      const msgBox = document.getElementById('messages');
+      
+      const userMsg = document.createElement('div');
+      userMsg.className = 'msg user';
+      userMsg.textContent = text;
+      msgBox.appendChild(userMsg);
+
       input.value = '';
+      msgBox.scrollTop = msgBox.scrollHeight;
 
-      // محاكاة الرد من المساعد
+      // Simulate Reply
       setTimeout(() => {
-        const reply = "مرحباً! أنا هنا للمساعدة. كيف يمكنني دعمك اليوم؟";
-        appendMessage(reply, 'assistant');
-        saveHistory(text, reply);
+        const reply = "تم استلام رسالتك في آي تيك برو.";
+        const botMsg = document.createElement('div');
+        botMsg.className = 'msg assistant';
+        botMsg.textContent = reply;
+        msgBox.appendChild(botMsg);
+        msgBox.scrollTop = msgBox.scrollHeight;
+        
+        speak(reply);
       }, 500);
-    });
-
-    // السجل
-    function saveHistory(userTxt, aiTxt) {
-      const session = { id: Date.now(), title: userTxt.substring(0, 20), messages: [{ role: 'user', text: userTxt }, { role: 'assistant', text: aiTxt }] };
-      historySessions.unshift(session);
-      historySessions = historySessions.slice(0, 30);
-      localStorage.setItem('chat_history', JSON.stringify(historySessions));
-      renderSidebar();
     }
 
-    function renderSidebar() {
-      const list = document.getElementById('historyList');
-      list.innerHTML = '';
-      historySessions.forEach(s => {
-        const item = document.createElement('div');
-        item.className = 'history-item';
-        item.textContent = s.title;
-        item.onclick = () => {
-          document.getElementById('messages').innerHTML = '';
-          s.messages.forEach(m => appendMessage(m.text, m.role));
-        };
-        list.appendChild(item);
-      });
+    // Task Functions
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const list = document.getElementById('taskList');
+      const item = document.createElement('div');
+      item.className = 'task-item';
+      item.innerHTML = `<span>${text}</span> <button onclick="this.parentElement.remove()">حذف</button>`;
+      list.appendChild(item);
+
+      input.value = '';
     }
 
-    // الأحداث (Events)
-    document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
-      document.getElementById('sidebar').classList.toggle('hidden');
+    // Enter key support for chat
+    document.getElementById('userInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
     });
-
-    document.getElementById('soundToggleBtn').addEventListener('click', (e) => {
-      isMuted = !isMuted;
-      e.target.textContent = isMuted ? '🔇' : '🔊';
-      if (isMuted) window.speechSynthesis.cancel();
-    });
-
-    document.getElementById('themeToggleBtn').addEventListener('click', () => {
-      const currentTheme = localStorage.getItem('app_theme') || 'dark';
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      applyTheme(newTheme);
-    });
-
-    document.getElementById('newChatBtn').addEventListener('click', () => {
-      document.getElementById('messages').innerHTML = '';
-    });
-
-    document.getElementById('settingsBtn').addEventListener('click', () => {
-      document.getElementById('langSelect').value = currentLang;
-      document.getElementById('themeSelect').value = localStorage.getItem('app_theme') || 'dark';
-      document.getElementById('userNameInput').value = localStorage.getItem('user_name') || '';
-      document.getElementById('settingsDialog').showModal();
-    });
-
-    document.getElementById('closeSettingsBtn').addEventListener('click', () => {
-      document.getElementById('settingsDialog').close();
-    });
-
-    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
-      applyLanguage(document.getElementById('langSelect').value);
-      applyTheme(document.getElementById('themeSelect').value);
-      localStorage.setItem('user_name', document.getElementById('userNameInput').value);
-      document.getElementById('settingsDialog').close();
-    });
-
-    // التهيئة
-    applyLanguage(currentLang);
-    applyTheme(localStorage.getItem('app_theme') || 'dark');
-    renderSidebar();
   </script>
 </body>
 </html>
