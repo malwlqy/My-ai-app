@@ -74,21 +74,23 @@
       font-weight: bold;
     }
 
+    /* شريط الأوضاع المخصص */
+    .mode-select {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      outline: none;
+      text-align: center;
+    }
+
     .header-actions {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-    }
-
-    .btn-sub {
-      background: var(--accent);
-      color: var(--bg-primary);
-      border: none;
-      padding: 0.4rem 0.8rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: bold;
-      cursor: pointer;
     }
 
     /* Main Content Area */
@@ -167,17 +169,20 @@
     .user { align-self: flex-end; background: var(--bg-hover); }
     .assistant { align-self: flex-start; background: var(--border); }
 
-    .input-container {
+    .input-wrapper {
       max-width: 800px;
       margin: 0 auto;
       width: 100%;
-      padding: 1rem 0;
-      display: flex;
-      gap: 0.5rem;
+      padding-top: 1rem;
       flex-shrink: 0;
     }
 
-    input[type="text"], textarea {
+    .input-container {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    input[type="text"] {
       flex: 1;
       background: var(--bg-secondary);
       border: 1px solid var(--border);
@@ -194,6 +199,9 @@
       border-radius: 24px;
       padding: 0.75rem 1rem;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     button.icon-btn.active {
@@ -207,6 +215,15 @@
       color: var(--bg-primary);
       border-color: var(--accent);
       font-weight: bold;
+    }
+
+    /* تنبيه الشفافية */
+    .ai-disclaimer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      opacity: 0.7;
+      margin-top: 0.8rem;
     }
 
     /* Tasks Elements */
@@ -236,8 +253,14 @@
       <span class="brand-title">آي تيك برو</span>
       <span class="badge-new">الاصدار الجديد</span>
     </div>
+
+    <!-- شريط اختيار الوضع -->
+    <select id="modeSelect" class="mode-select" onchange="handleModeChange(this.value)">
+      <option value="adaptive">الوضع المتكيف</option>
+      <option value="deep">وضع التفكير العميق</option>
+    </select>
+
     <div class="header-actions">
-      <button class="btn-sub" onclick="alert('تم الاشتراك بنجاح!')">اشتراك</button>
       <button class="icon-btn" onclick="toggleTheme()">🌓</button>
       <button class="icon-btn" onclick="openSettings()">⚙️</button>
     </div>
@@ -251,10 +274,21 @@
       <div id="messages">
         <div class="msg assistant">مرحباً بك في آي تيك برو الجديد. كيف يمكنني مساعدتك؟</div>
       </div>
-      <div class="input-container">
-        <button id="voiceToggle" class="icon-btn" onclick="toggleVoice()">🔊</button>
-        <input type="text" id="userInput" placeholder="اكتب رسالتك هنا..." />
-        <button class="action-btn" onclick="sendMessage()">إرسال</button>
+      
+      <div class="input-wrapper">
+        <div class="input-container">
+          <button id="voiceToggle" class="icon-btn" onclick="toggleVoice()" title="تشغيل / كتم الصوت">
+            <svg id="voiceIcon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+              <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+            </svg>
+          </button>
+          <input type="text" id="userInput" placeholder="اكتب رسالتك هنا..." />
+          <button class="action-btn" onclick="sendMessage()">إرسال</button>
+        </div>
+        
+        <!-- التنبيه الشفاف -->
+        <div class="ai-disclaimer">إنه نموذج ذكاء اصطناعي، قد ينتج بعض الأخطاء.</div>
       </div>
     </div>
 
@@ -299,7 +333,16 @@
 
     // Settings Placeholder
     function openSettings() {
-      alert("شاشة الإعدادات (يمكنك تخصيص اللغة والمظهر هنا لاحقاً)");
+      alert("شاشة الإعدادات");
+    }
+
+    // Mode Switcher
+    function handleModeChange(mode) {
+      if (mode === 'deep') {
+        console.log("تفعيل وضع التفكير العميق");
+      } else {
+        console.log("تفعيل الوضع المتكيف");
+      }
     }
 
     // Voice Toggle
@@ -307,7 +350,6 @@
       isVoiceEnabled = !isVoiceEnabled;
       const btn = document.getElementById('voiceToggle');
       btn.classList.toggle('active', isVoiceEnabled);
-      btn.textContent = isVoiceEnabled ? '🔊' : '🔇';
     }
 
     // Speak Function
