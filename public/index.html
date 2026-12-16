@@ -2,18 +2,13 @@
 <html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0d10" />
-  <title>iPro Tec - آي برو تيك</title>
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/icon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPro Tec — آي برو تيك</title>
   <style>
     :root {
       --bg-primary: #0b0d10;
       --bg-secondary: #12161c;
       --bg-elevated: #181d25;
-      --bg-glass: rgba(18, 22, 28, 0.88);
       --text-primary: #f4f1ea;
       --text-secondary: #a8adb8;
       --text-muted: #6e7582;
@@ -24,17 +19,19 @@
       --gold-border: rgba(201, 169, 110, 0.28);
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
-      --shadow-elevated: 0 24px 56px rgba(0, 0, 0, 0.65);
-      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition: 0.25s ease;
     }
 
     html.light {
       --bg-primary: #f7f5f0;
       --bg-secondary: #ffffff;
       --bg-elevated: #efece4;
-      --bg-glass: rgba(255, 255, 255, 0.9);
       --text-primary: #1a1d24;
       --text-secondary: #4a5160;
+      --text-muted: #7a818e;
+      --gold: #9a7432;
+      --gold-light: #7e5c22;
+      --gold-gold: #7e5c22;
       --text-muted: #7a818e;
       --gold: #9a7432;
       --gold-light: #7e5c22;
@@ -43,21 +40,18 @@
       --gold-border: rgba(154, 116, 50, 0.3);
       --border-subtle: rgba(0, 0, 0, 0.08);
       --border-strong: rgba(0, 0, 0, 0.16);
-      --shadow-elevated: 0 20px 48px rgba(0, 0, 0, 0.14);
     }
 
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
 
     body {
-      font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+      font-family: "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
       background-color: var(--bg-primary);
-      background-image: radial-gradient(circle at 50% 0%, rgba(201, 169, 110, 0.06) 0%, transparent 55%);
       color: var(--text-primary);
       display: flex;
       flex-direction: column;
       transition: background-color var(--transition), color var(--transition);
-      -webkit-font-smoothing: antialiased;
     }
 
     header {
@@ -66,10 +60,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: calc(env(safe-area-inset-top) + 12px) 20px 12px;
-      background: var(--bg-glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      padding: 12px 20px;
+      background: var(--bg-secondary);
       border-bottom: 1px solid var(--gold-border);
     }
 
@@ -83,7 +75,6 @@
       font-size: 1.15rem;
       font-weight: 700;
       color: var(--gold-light);
-      letter-spacing: -0.01em;
     }
 
     .badge {
@@ -112,14 +103,12 @@
       font: inherit;
       font-size: 0.85rem;
       cursor: pointer;
-      outline: none;
       transition: all var(--transition);
     }
 
-    select:focus, header button:hover {
+    header button:hover {
       border-color: var(--gold);
       color: var(--gold-light);
-      background: var(--gold-subtle);
     }
 
     main {
@@ -139,16 +128,15 @@
       padding: 13px 17px;
       border-radius: 5px;
       line-height: 1.75;
+      font-size: 0.95rem;
       white-space: pre-wrap;
       word-wrap: break-word;
-      font-size: 0.95rem;
     }
 
     .user {
       align-self: flex-start;
       background: var(--bg-elevated);
       color: var(--text-primary);
-      border: 1px solid var(--gold-border);
       border-inline-start: 3px solid var(--gold);
     }
 
@@ -159,42 +147,11 @@
       border: 1px solid var(--border-subtle);
     }
 
-    .error {
-      align-self: center;
-      color: #eab308;
-      background: rgba(234, 179, 8, 0.08);
-      border: 1px solid rgba(234, 179, 8, 0.25);
-      font-size: 0.88rem;
-      padding: 10px 16px;
-      border-radius: 4px;
-    }
-
-    .empty {
-      margin: auto;
-      text-align: center;
-      color: var(--text-muted);
-      padding: 32px 16px;
-    }
-
-    .empty-rule {
-      width: 48px;
-      height: 1px;
-      margin: 0 auto 16px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-
-    .empty p {
-      margin: 0;
-      font-size: 1.05rem;
-      color: var(--text-primary);
-      font-weight: 500;
-    }
-
     form#chat {
       display: flex;
       gap: 10px;
       align-items: flex-end;
-      padding: 12px max(16px, calc((100% - 880px) / 2)) calc(env(safe-area-inset-bottom) + 12px);
+      padding: 12px 16px;
       background: var(--bg-secondary);
       border-top: 1px solid var(--border-subtle);
     }
@@ -210,40 +167,25 @@
       color: var(--text-primary);
       max-height: 140px;
       outline: none;
-      transition: border-color var(--transition);
     }
 
-    textarea:focus {
-      border-color: var(--gold);
-    }
+    textarea:focus { border-color: var(--gold); }
 
     form#chat button {
       border: 1px solid var(--gold-light);
       border-radius: 4px;
       padding: 11px 22px;
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      background: var(--gold);
       color: #0b0d10;
-      font: inherit;
       font-weight: 600;
       cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    form#chat button:hover:not(:disabled) {
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
-    }
-
-    form#chat button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
     }
 
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.7);
       justify-content: center;
       align-items: center;
       z-index: 1000;
@@ -251,93 +193,22 @@
 
     .modal-content {
       background: var(--bg-secondary);
-      color: var(--text-primary);
-      padding: 24px;
       border: 1px solid var(--gold-border);
+      padding: 24px;
       border-radius: 6px;
       width: min(92vw, 440px);
-      box-shadow: var(--shadow-elevated);
     }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       margin-bottom: 16px;
     }
 
-    .modal-header h3 {
-      margin: 0;
-      font-size: 1.15rem;
-      color: var(--gold-light);
-    }
-
     .close-btn {
-      background: transparent;
-      border: 1px solid var(--border-strong);
+      background: none;
+      border: none;
       color: var(--text-secondary);
-      border-radius: 4px;
-      padding: 4px 10px;
-      cursor: pointer;
-    }
-
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 12px;
-    }
-
-    .modal label.field-label {
-      display: block;
-      font-size: 0.85rem;
-      margin: 12px 0 6px;
-      color: var(--gold-light);
-    }
-
-    .modal input[type="url"],
-    .modal textarea {
-      width: 100%;
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
-      padding: 10px;
-      font: inherit;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      outline: none;
-    }
-
-    .modal input[type="url"] {
-      direction: ltr;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .btn-primary {
-      flex: 1;
-      border: 0;
-      border-radius: 4px;
-      padding: 10px 16px;
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #0b0d10;
-      font: inherit;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-secondary);
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
-      padding: 10px 16px;
-      font: inherit;
       cursor: pointer;
     }
   </style>
@@ -349,19 +220,18 @@
       <span class="brand-name">iPro Tec — آي برو تيك</span>
       <span class="badge">v2.0</span>
     </div>
-
     <div class="header-controls">
-      <select id="mode-selector" aria-label="اختر الوضع">
+      <select id="mode-selector">
         <option value="adaptive">الوضع التكيفي</option>
         <option value="deep-thinking">وضع التفكير العميق</option>
       </select>
-      <button id="voiceBtn" type="button">الصوت: مفعّل</button>
-      <button id="clearBtn" type="button">محادثة جديدة</button>
-      <button id="settings-btn" type="button">الإعدادات</button>
+      <button id="voiceBtn">الصوت: مفعّل</button>
+      <button id="clearBtn">محادثة جديدة</button>
+      <button id="settings-btn">الإعدادات</button>
     </div>
   </header>
 
-  <main id="messages" aria-live="polite"></main>
+  <main id="messages"></main>
 
   <form id="chat">
     <textarea id="input" rows="1" placeholder="اكتب رسالتك هنا..." required></textarea>
@@ -371,186 +241,74 @@
   <div id="settings-modal" class="modal">
     <div class="modal-content">
       <div class="modal-header">
-        <h3>الإعدادات — آي برو تيك</h3>
-        <button id="close-settings" class="close-btn" type="button">✕</button>
+        <h3>الإعدادات</h3>
+        <button id="close-settings" class="close-btn">✕</button>
       </div>
-
-      <div class="setting-row">
-        <span>الوضع المظلم</span>
-        <input type="checkbox" id="theme-toggle" checked />
-      </div>
-
-      <label class="field-label" for="endpoint">رابط الخادم الوسيط الآمن (اختياري)</label>
-      <input id="endpoint" type="url" placeholder="/api/chat" />
-
-      <label class="field-label" for="systemPrompt">تعليمات المساعد</label>
-      <textarea id="systemPrompt" rows="3"></textarea>
-
-      <div class="modal-actions">
-        <button id="save-settings" class="btn-primary" type="button">حفظ</button>
-        <button id="cancel-settings" class="btn-ghost" type="button">إلغاء</button>
+      <div>
+        <label>
+          <input type="checkbox" id="theme-toggle" /> الوضع المظلم
+        </label>
       </div>
     </div>
   </div>
 
-  <script src="speaker.js"></script>
   <script>
-    const DEFAULT_PROMPT = 'أنت مساعد آي برو تيك الذكي. أجب باللغة العربية باحترافية وإيجاز ووضوح.';
     const $ = (id) => document.getElementById(id);
+    let voiceEnabled = true;
 
-    const store = {
-      get endpoint() { return localStorage.getItem('endpoint') || ''; },
-      set endpoint(v) { localStorage.setItem('endpoint', v); },
-      get prompt() { return localStorage.getItem('systemPrompt') ?? DEFAULT_PROMPT; },
-      set prompt(v) { localStorage.setItem('systemPrompt', v); },
-      get voice() { return localStorage.getItem('voiceEnabled') !== 'false'; },
-      set voice(v) { localStorage.setItem('voiceEnabled', v ? 'true' : 'false'); },
-      get theme() { return localStorage.getItem('theme') || 'dark'; },
-      set theme(v) { localStorage.setItem('theme', v); },
-      get history() { try { return JSON.parse(localStorage.getItem('history')) || []; } catch { return []; } },
-      set history(v) { localStorage.setItem('history', JSON.stringify(v.slice(-50))); }
-    };
-
-    let history = store.history;
-
-    function applyTheme(theme) {
-      const html = document.documentElement;
-      if (theme === 'dark') {
-        html.classList.add('dark');
-        html.classList.remove('light');
-        $('theme-toggle').checked = true;
+    function applyTheme(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
       } else {
-        html.classList.add('light');
-        html.classList.remove('dark');
-        $('theme-toggle').checked = false;
-      }
-      store.theme = theme;
-    }
-
-    function speakReply(text) {
-      if (!store.voice || !text) return;
-      if (typeof window.speakArabic === 'function') {
-        window.speakArabic(text);
-        return;
-      }
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'ar-SA';
-        window.speechSynthesis.speak(u);
+        document.documentElement.classList.add('light');
+        document.documentElement.classList.remove('dark');
       }
     }
-
-    function updateVoiceBtn() {
-      $('voiceBtn').textContent = store.voice ? 'الصوت: مفعّل' : 'الصوت: صامت';
-    }
-
-    function render() {
-      const box = $('messages');
-      box.innerHTML = '';
-      if (!history.length) {
-        box.innerHTML = '<div class="empty"><div class="empty-rule"></div><p>مرحباً بك في آي برو تيك. تفضل بطرح استفسارك.</p></div>';
-        return;
-      }
-      for (const m of history) addBubble(m.role, m.text);
-    }
-
-    function addBubble(role, text) {
-      const box = $('messages');
-      box.querySelector('.empty')?.remove();
-      const el = document.createElement('div');
-      el.className = 'msg ' + role;
-      el.textContent = text;
-      box.appendChild(el);
-      box.scrollTop = box.scrollHeight;
-      return el;
-    }
-
-    $('chat').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const text = $('input').value.trim();
-      if (!text) return;
-      $('input').value = '';
-      $('sendBtn').disabled = true;
-
-      history.push({ role: 'user', text });
-      store.history = history;
-      addBubble('user', text);
-      const pending = addBubble('assistant', '...');
-
-      try {
-        const res = await fetch(store.endpoint || '/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            message: text,
-            mode: $('mode-selector').value,
-            systemPrompt: store.prompt,
-            history: history.slice(-10)
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
-        pending.textContent = data.reply;
-        history.push({ role: 'assistant', text: data.reply });
-        store.history = history;
-        speakReply(data.reply);
-      } catch (err) {
-        pending.remove();
-        addBubble('error', 'تعذر الاتصال بالخادم. يرجى المحاولة لاحقاً.');
-      } finally {
-        $('sendBtn').disabled = false;
-        $('input').focus();
-      }
-    });
-
-    $('input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        $('chat').requestSubmit();
-      }
-    });
-
-    $('voiceBtn').addEventListener('click', () => {
-      store.voice = !store.voice;
-      if (!store.voice && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-      updateVoiceBtn();
-    });
-
-    $('clearBtn').addEventListener('click', () => {
-      history = [];
-      store.history = history;
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      render();
-    });
 
     $('settings-btn').addEventListener('click', () => {
-      $('endpoint').value = store.endpoint;
-      $('systemPrompt').value = store.prompt;
       $('settings-modal').style.display = 'flex';
     });
 
-    const closeModal = () => { $('settings-modal').style.display = 'none'; };
-    $('close-settings').addEventListener('click', closeModal);
-    $('cancel-settings').addEventListener('click', closeModal);
-    window.addEventListener('click', (e) => {
-      if (e.target === $('settings-modal')) closeModal();
-    });
-
-    $('save-settings').addEventListener('click', () => {
-      store.endpoint = $('endpoint').value.trim();
-      store.prompt = $('systemPrompt').value.trim();
-      closeModal();
+    $('close-settings').addEventListener('click', () => {
+      $('settings-modal').style.display = 'none';
     });
 
     $('theme-toggle').addEventListener('change', (e) => {
-      applyTheme(e.target.checked ? 'dark' : 'light');
+      applyTheme(e.target.checked);
     });
 
-    applyTheme(store.theme);
-    updateVoiceBtn();
-    render();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+    $('voiceBtn').addEventListener('click', () => {
+      voiceEnabled = !voiceEnabled;
+      $('voiceBtn').textContent = voiceEnabled ? 'الصوت: مفعّل' : 'الصوت: صامت';
+    });
+
+    $('clearBtn').addEventListener('click', () => {
+      $('messages').innerHTML = '';
+    });
+
+    $('chat').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = $('input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+
+      const box = $('messages');
+      const userMsg = document.createElement('div');
+      userMsg.className = 'msg user';
+      userMsg.textContent = text;
+      box.appendChild(userMsg);
+
+      setTimeout(() => {
+        const aiMsg = document.createElement('div');
+        aiMsg.className = 'msg assistant';
+        aiMsg.textContent = "أهلاً بك في آي برو تيك. كيف يمكنني مساعدتك؟";
+        box.appendChild(aiMsg);
+      }, 500);
+    });
+
+    applyTheme(true);
   </script>
 </body>
 </html>
