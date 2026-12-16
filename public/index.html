@@ -1,130 +1,132 @@
-<!DOCTYPE html><html lang="ar" dir="rtl" class="light">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>iTech Pro - آي تيك برو</title>
-    <!-- تضمين مكتبة Tailwind CSS أو التنسيقات الخاصة بك هنا -->
-    <style>
-        /* التنسيقات الأساسية للوضع المظلم والفاتح */
-        body {
-            transition: background-color 0.3s, color 0.3s;
-        }
-        .dark {
-            background-color: #1a202c;
-            color: #f7fafc;
-        }
-        .light {
-            background-color: #ffffff;
-            color: #2d3748;
-        }
-
-        /* نافذة الإعدادات المنبثقة */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-        .modal-content {
-            background: #fff;
-            padding: 2rem;
-            border-radius: 8px;
-            width: 300px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        .dark .modal-content {
-            background: #2d3748;
-            color: #fff;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iTech Pro</title>
+  <style>
+    body {
+      transition: background-color 0.3s, color 0.3s;
+      font-family: sans-serif;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .dark {
+      background-color: #1a202c;
+      color: #f7fafc;
+    }
+    .light {
+      background-color: #ffffff;
+      color: #2d3748;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      border-bottom: 1px solid #ccc;
+    }
+    .disclaimer {
+      text-align: center;
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: auto;
+      padding: 1rem;
+    }
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      width: 300px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .dark .modal-content {
+      background: #2d3748;
+      color: #fff;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="light">
 
-    <!-- الهيدر -->
-    <header class="flex justify-between items-center p-4 border-b">
-        <div class="flex items-center gap-4">
-            <span class="font-bold text-lg">iTech Pro</span>
-            <span class="text-xs px-2 py-1 bg-blue-500 text-white rounded">v2.0</span>
-        </div>
-
-        <!-- أداة اختيار الوضع في الهيدر -->
-        <select id="mode-selector" class="border p-2 rounded">
-            <option value="adaptive">الوضع التكيفي</option>
-            <option value="deep-thinking">وضع التفكير العميق</option>
-        </select>
-
-        <div>
-            <button id="settings-btn" class="p-2 bg-gray-200 dark:bg-gray-700 rounded">
-                الإعدادات
-            </button>
-        </div>
-    </header>
-
-    <!-- المحتوى الرئيسي -->
-    <main class="flex-1 p-4">
-        <!-- مساحة الشات تظهر هنا -->
-        <p>مرحباً بك في iTech Pro</p>
-    </main>
-
-    <!-- نافذة الإعدادات المنبثقة -->
-    <div id="settings-modal" class="modal">
-        <div class="modal-content">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-bold">الإعدادات</h3>
-                <button id="close-settings" class="text-red-500 font-bold">X</button>
-            </div>
-            
-            <!-- زر تبديل الثيم المدمج -->
-            <div class="flex items-center justify-between">
-                <span>الوضع المظلم</span>
-                <input type="checkbox" id="theme-toggle" class="toggle-checkbox">
-            </div>
-        </div>
+  <header>
+    <div>iTech Pro v2.0</div>
+    <div>
+      <select id="mode-select">
+        <option value="adaptive">الوضع التكيفي</option>
+        <option value="thinking">Deep Thinking Mode</option>
+      </select>
+      <button id="open-settings">الإعدادات</button>
     </div>
+  </header>
 
-    <!-- كود الجافا سكريبت المدمج -->
-    <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const settingsBtn = document.getElementById('settings-btn');
-        const settingsModal = document.getElementById('settings-modal');
-        const closeSettings = document.getElementById('close-settings');
-        const themeToggle = document.getElementById('theme-toggle');
-        const htmlElement = document.documentElement;
+  <main style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+    <h1>مرحباً بك في iTech Pro</h1>
+  </main>
 
-        // فتح الإعدادات
-        settingsBtn.addEventListener('click', () => {
-            settingsModal.style.display = 'flex';
-        });
+  <div class="disclaimer">
+    قد ينتج عن النموذج بعض الأخطاء.
+  </div>
 
-        // إغلاق الإعدادات
-        closeSettings.addEventListener('click', () => {
-            settingsModal.style.display = 'none';
-        });
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal">
+    <div class="modal-content">
+      <h3>الإعدادات</h3>
+      <label>
+        <input type="checkbox" id="theme-toggle"> الوضع المظلم
+      </label>
+      <br><br>
+      <button id="close-settings">إغلاق</button>
+    </div>
+  </div>
 
-        // إغلاق عند النقر خارج النافذة
-        window.addEventListener('click', (event) => {
-            if (event.target === settingsModal) {
-                settingsModal.style.display = 'none';
-            }
-        });
+  <script>
+    const settingsBtn = document.getElementById('open-settings');
+    const closeSettingsBtn = document.getElementById('close-settings');
+    const settingsModal = document.getElementById('settings-modal');
+    const themeToggle = document.getElementById('theme-toggle');
 
-        // تبديل الوضع الداكن والفاتح
-        themeToggle.addEventListener('change', () => {
-            if (themeToggle.checked) {
-                htmlElement.classList.add('dark');
-                htmlElement.classList.remove('light');
-            } else {
-                htmlElement.classList.add('light');
-                htmlElement.classList.remove('dark');
-            }
-        });
+    settingsBtn.addEventListener('click', () => {
+      settingsModal.style.display = 'flex';
     });
-    </script>
+
+    closeSettingsBtn.addEventListener('click', () => {
+      settingsModal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (event) => {
+      if (event.target === settingsModal) {
+        settingsModal.style.display = 'none';
+      }
+    });
+
+    themeToggle.addEventListener('change', () => {
+      if (themeToggle.checked) {
+        document.documentElement.classList.remove('light');
+        document.documentElement.classList.add('dark');
+        document.body.classList.remove('light');
+        document.body.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+        document.body.classList.remove('dark');
+        document.body.classList.add('light');
+      }
+    });
+  </script>
 </body>
 </html>
