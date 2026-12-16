@@ -3,24 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>المساعد الذكي — Pro System</title>
+  <title>المساعد الذكي</title>
   <style>
     :root {
-      --bg-primary: #0b0d10;
-      --bg-secondary: #12161c;
-      --bg-elevated: #181d25;
-      --bg-glass: rgba(18, 22, 28, 0.88);
-      --text-primary: #f4f1ea;
-      --text-secondary: #a8adb8;
-      --text-muted: #6e7582;
-      --gold: #c9a96e;
-      --gold-light: #dec38e;
-      --gold-dark: #9e7f47;
-      --gold-subtle: rgba(201, 169, 110, 0.12);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --font-family: "IBM Plex Sans Arabic", "Inter", -apple-system, sans-serif;
-      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      /* الوضع الداكن افتراضياً */
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-hover: #1f242c;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --accent: #1f6feb;
+      --accent-hover: #388bfd;
+      --border: #30363d;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    body.light-mode {
+      --bg-primary: #f6f8fa;
+      --bg-secondary: #ffffff;
+      --bg-hover: #f0f3f6;
+      --text-primary: #1F2328;
+      --text-secondary: #656d76;
+      --accent: #276bdf;
+      --accent-hover: #2980ff;
+      --border: #d0d7de;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     }
 
     * { box-sizing: border-box; }
@@ -30,602 +37,558 @@
       margin: 0;
       background-color: var(--bg-primary);
       color: var(--text-primary);
-      font-family: var(--font-family);
-      -webkit-font-smoothing: antialiased;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      transition: background-color 0.2s, color 0.2s;
     }
 
-    body {
-      background-image: radial-gradient(circle at 50% 0%, rgba(201, 169, 110, 0.05) 0%, transparent 60%);
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Layout structure */
     .app-shell {
       display: flex;
       height: 100vh;
       overflow: hidden;
     }
 
-    /* Sidebar for History */
+    /* القائمة الجانبية للتاريخ */
     #sidebar {
-      width: 280px;
+      width: 260px;
       background: var(--bg-secondary);
-      border-inline-end: 1px solid var(--border-subtle);
+      border-inline-end: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       height: 100%;
-      transition: margin-inline-start var(--transition);
+      transition: margin-inline-start 0.2s;
+      z-index: 10;
     }
 
     #sidebar.hidden {
-      margin-inline-start: -280px;
+      margin-inline-start: -260px;
     }
 
     .sidebar-header {
-      padding: 16px;
+      padding: 1rem;
       font-weight: 600;
-      color: var(--gold-light);
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
     }
 
     .history-list {
       flex: 1;
       overflow-y: auto;
-      padding: 12px;
+      padding: 0.5rem;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 0.25rem;
     }
 
     .history-item {
-      background: var(--bg-elevated);
-      padding: 10px 12px;
+      padding: 0.6rem 0.8rem;
       border-radius: 6px;
       font-size: 0.85rem;
       cursor: pointer;
       color: var(--text-secondary);
-      border: 1px solid transparent;
-      transition: all var(--transition);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: background-color 0.15s;
     }
 
     .history-item:hover {
-      border-color: var(--gold-border);
+      background: var(--bg-hover);
       color: var(--text-primary);
     }
 
-    /* Main Chat Area */
+    /* منطقة الدردشة الرئيسية */
     .main-area {
       flex: 1;
       display: flex;
       flex-direction: column;
       height: 100%;
       min-width: 0;
+      background: var(--bg-primary);
     }
 
     header {
+      height: 56px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: calc(env(safe-area-inset-top) + 14px) 24px 14px;
-      background: var(--bg-glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 1rem;
+      background: var(--bg-secondary);
     }
 
-    header h1 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin: 0;
-      color: var(--gold-light);
-    }
-
-    .header-actions {
+    .header-group {
       display: flex;
-      gap: 8px;
       align-items: center;
+      gap: 0.5rem;
     }
 
-    button {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
-      padding: 8px 16px;
-      font: inherit;
-      font-size: 0.88rem;
+    button.icon-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      padding: 0.5rem;
+      border-radius: 6px;
       cursor: pointer;
-      transition: all var(--transition);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 40px;
+      transition: all 0.15s;
     }
 
-    button:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-      background: var(--gold-subtle);
-    }
-
-    button.muted {
-      border-color: #6e7582;
-      color: #6e7582;
+    button.icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
     }
 
     main {
       flex: 1;
       overflow-y: auto;
-      padding: 24px;
+      padding: 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      max-width: 900px;
+      gap: 1rem;
+      max-width: 768px;
       width: 100%;
       margin: 0 auto;
     }
 
     .msg {
       max-width: 85%;
-      padding: 14px 18px;
-      border-radius: 6px;
-      line-height: 1.7;
-      white-space: pre-wrap;
-      word-wrap: break-word;
+      padding: 1rem;
+      border-radius: 1rem;
+      line-height: 1.5;
       font-size: 0.95rem;
     }
 
     .user {
-      align-self: flex-start;
-      background: var(--bg-elevated);
+      align-self: flex-end;
+      background-color: var(--bg-hover);
       color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      border-inline-start: 2px solid var(--gold);
+      border-bottom-right-radius: 4px;
+      border: 1px solid var(--border);
     }
 
     .assistant {
-      align-self: flex-end;
-      background: var(--bg-secondary);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      flex-direction: column;
+      align-self: flex-start;
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      border-radius: 1rem 1rem 1rem 4px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
 
     .message-toolbar {
       display: flex;
-      gap: 1rem;
-      margin-top: 0.8rem;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
       padding-top: 0.5rem;
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border);
       font-size: 0.8rem;
     }
 
     .toolbar-btn {
       background: none;
       border: none;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       cursor: pointer;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.2rem;
-      transition: color 0.2s;
-    }
-
-    .toolbar-btn:hover { color: var(--gold-light); }
-    .toolbar-btn.active { color: var(--gold); font-weight: bold; }
-
-    form#chat {
-      display: flex;
-      gap: 12px;
-      padding: 12px 24px calc(env(safe-area-inset-bottom) + 12px);
-      background: var(--bg-secondary);
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    textarea {
-      flex: 1;
-      resize: none;
-      border: 1px solid var(--border-strong);
+      padding: 0.2rem 0.4rem;
       border-radius: 4px;
-      padding: 12px 16px;
-      font: inherit;
-      background: var(--bg-primary);
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    .toolbar-btn:hover {
       color: var(--text-primary);
-      max-height: 140px;
+      background: var(--bg-hover);
+    }
+
+    .toolbar-btn.active {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* منطقة الإدخال */
+    #chat-form-container {
+      padding: 1rem;
+      background: var(--bg-primary);
+    }
+
+    .input-wrapper {
+      max-width: 768px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-end;
+      gap: 0.5rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    textarea#input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      padding: 0.5rem 0.75rem;
+      resize: none;
+      max-height: 150px;
+      font-family: inherit;
+      font-size: 0.95rem;
       outline: none;
     }
 
-    textarea:focus { border-color: var(--gold); }
+    textarea#input::placeholder { color: var(--text-secondary); }
 
-    /* Dialog Modals */
-    dialog {
-      border: 1px solid var(--border-strong);
+    button#sendBtn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      width: 36px;
+      height: 36px;
       border-radius: 8px;
-      padding: 24px;
-      width: min(92vw, 500px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s;
+    }
+
+    button#sendBtn:hover { background: var(--accent-hover); }
+    button#sendBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Dialogs */
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      width: min(92vw, 450px);
       background: var(--bg-secondary);
       color: var(--text-primary);
+      box-shadow: var(--shadow);
     }
 
-    dialog::backdrop { background: rgba(11, 13, 16, 0.75); }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
 
-    dialog label {
+    label {
       display: block;
       font-size: 0.85rem;
-      margin: 16px 0 6px;
-      color: var(--gold-light);
-      text-transform: uppercase;
+      font-weight: 500;
+      margin: 1rem 0 0.5rem;
+      color: var(--text-secondary);
     }
 
-    dialog select, dialog input, dialog textarea {
+    select, input {
       width: 100%;
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
-      padding: 10px;
-      font: inherit;
+      padding: 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
       background: var(--bg-primary);
       color: var(--text-primary);
+      font: inherit;
     }
 
-    .row {
+    .actions {
       display: flex;
-      gap: 12px;
-      margin-top: 24px;
       justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .actions button {
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .actions button.primary {
+      background: var(--accent);
+      color: white;
+      border: none;
     }
   </style>
 </head>
 <body>
 
   <div class="app-shell">
+    <!-- قائمة السجل -->
     <aside id="sidebar">
-      <div class="sidebar-header">
-        <span id="label-history-title">سجل المحادثات</span>
-      </div>
+      <div class="sidebar-header" id="txt-history">سجل المحادثات</div>
       <div class="history-list" id="historyList"></div>
     </aside>
 
+    <!-- واجهة المحادثة الرئيسية -->
     <div class="main-area">
       <header>
-        <button id="toggleSidebarBtn">☰</button>
-        <h1 id="label-app-title">مساعدك الذكي</h1>
-        <div class="header-actions">
-          <button id="soundToggleBtn">🔊</button>
-          <button id="newChatBtn">+ جديد</button>
-          <button id="settingsBtn">⚙️</button>
+        <div class="header-group">
+          <button id="toggleSidebarBtn" class="icon-btn" title="تبديل القائمة">☰</button>
+          <span style="font-weight: 600; font-size: 1rem;" id="txt-title">المساعد الذكي</span>
+        </div>
+
+        <div class="header-group">
+          <button id="soundToggleBtn" class="icon-btn" title="تشغيل / كتم الصوت">🔊</button>
+          <button id="themeToggleBtn" class="icon-btn" title="تبديل المظهر">🌓</button>
+          <button id="newChatBtn" class="icon-btn" title="محادثة جديدة">+</button>
+          <button id="settingsBtn" class="icon-btn" title="الإعدادات">⚙️</button>
         </div>
       </header>
 
       <main id="messages" aria-live="polite"></main>
 
-      <form id="chat">
-        <textarea id="input" rows="1"></textarea>
-        <button id="sendBtn" type="submit">إرسال</button>
-      </form>
+      <div id="chat-form-container">
+        <form id="chat" class="input-wrapper">
+          <textarea id="input" rows="1"></textarea>
+          <button id="sendBtn" type="submit" title="إرسال">➤</button>
+        </form>
+      </div>
     </div>
   </div>
 
-  <!-- Settings Dialog (Includes Lang & Account) -->
-  <dialog id="settings">
-    <form method="dialog">
-      <h2 style="color: var(--gold-light);" id="label-settings-title">الإعدادات</h2>
-      
-      <label id="label-lang">لغة الواجهة</label>
-      <select id="langSelect">
-        <option value="ar">العربية (Arabic)</option>
-        <option value="en">English (English)</option>
-        <option value="fr">Français (French)</option>
-        <option value="es">Español (Spanish)</option>
-        <option value="ru">Русский (Russian)</option>
-      </select>
+  <!-- الإعدادات -->
+  <dialog id="settingsDialog">
+    <h3 style="margin: 0; font-size: 1.1rem;" id="txt-settings">الإعدادات</h3>
+    
+    <label id="txt-lang-label">لغة الواجهة والصوت</label>
+    <select id="langSelect">
+      <option value="ar">العربية (Arabic)</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="es">Español</option>
+      <option value="ru">Русский</option>
+    </select>
 
-      <label id="label-account-title">حساب المستخدم</label>
-      <input type="text" id="userNameInput" placeholder="الاسم" />
-      
-      <label id="label-endpoint">رابط الخادم</label>
-      <input id="endpoint" type="url" placeholder="/api/chat" />
+    <label id="txt-theme-label">مظهر التطبيق</label>
+    <select id="themeSelect">
+      <option value="dark">الوضع الداكن</option>
+      <option value="light">الوضع الفاتح</option>
+    </select>
 
-      <div class="row">
-        <button value="save">حفظ</button>
-      </div>
-    </form>
+    <label id="txt-user-label">اسم المستخدم</label>
+    <input type="text" id="userNameInput" />
+
+    <div class="actions">
+      <button id="closeSettingsBtn">إلغاء</button>
+      <button id="saveSettingsBtn" class="primary">حفظ</button>
+    </div>
   </dialog>
 
   <script>
     const translations = {
-      ar: {
-        title: "مساعدك الذكي",
-        newChat: "+ جديد",
-        send: "إرسال",
-        clear: "محادثة جديدة",
-        settings: "الإعدادات",
-        history: "سجل المحادثات",
-        settingsTitle: "الإعدادات",
-        lang: "لغة الواجهة",
-        account: "حساب المستخدم",
-        endpoint: "رابط الخادم",
-        placeholder: "اكتب رسالتك هنا...",
-        empty: "مرحباً. تفضل بطرح استفسارك.",
-        copy: "نسخ",
-        copied: "تم النسخ",
-        like: "إعجاب",
-        dislike: "لم يعجبني",
-        report: "إبلاغ",
-        reported: "تم الإبلاغ",
-        speak: "نطق"
-      },
-      en: {
-        title: "Your Smart Assistant",
-        newChat: "+ New",
-        send: "Send",
-        clear: "New Chat",
-        settings: "Settings",
-        history: "Chat History",
-        settingsTitle: "Settings",
-        lang: "Interface Language",
-        account: "User Account",
-        endpoint: "Server Endpoint",
-        placeholder: "Type your message here...",
-        empty: "Welcome. How can I help you?",
-        copy: "Copy",
-        copied: "Copied",
-        like: "Like",
-        dislike: "Dislike",
-        report: "Report",
-        reported: "Reported",
-        speak: "Speak"
-      },
-      fr: {
-        title: "Votre Assistant Intelligent",
-        newChat: "+ Nouveau",
-        send: "Envoyer",
-        clear: "Nouvelle Discussion",
-        settings: "Paramètres",
-        history: "Historique",
-        settingsTitle: "Paramètres",
-        lang: "Langue de l'interface",
-        account: "Compte Utilisateur",
-        endpoint: "URL Serveur",
-        placeholder: "Écrivez votre message...",
-        empty: "Bonjour. Comment puis-je vous aider ?",
-        copy: "Copier",
-        copied: "Copié",
-        like: "J'aime",
-        dislike: "Je n'aime pas",
-        report: "Signaler",
-        reported: "Signalé",
-        speak: "Parler"
-      },
-      es: {
-        title: "Tu Asistente Inteligente",
-        newChat: "+ Nuevo",
-        send: "Enviar",
-        clear: "Nueva Conversación",
-        settings: "Ajustes",
-        history: "Historial",
-        settingsTitle: "Ajustes",
-        lang: "Idioma de la interfaz",
-        account: "Cuenta de Usuario",
-        endpoint: "URL del Servidor",
-        placeholder: "Escribe tu mensaje...",
-        empty: "Hola. ¿Cómo puedo ayudarte?",
-        copy: "Copiar",
-        copied: "Copiado",
-        like: "Me gusta",
-        dislike: "No me gusta",
-        report: "Reportar",
-        reported: "Reportado",
-        speak: "Hablar"
-      },
-      ru: {
-        title: "Ваш умный помощник",
-        newChat: "+ Новый",
-        send: "Отправить",
-        clear: "Новый чат",
-        settings: "Настройки",
-        history: "История чатов",
-        settingsTitle: "Настройки",
-        lang: "Язык интерфейса",
-        account: "Учетная запись",
-        endpoint: "Адрес сервера",
-        placeholder: "Введите ваше сообщение...",
-        empty: "Здравствуйте. Чем я могу помочь?",
-        copy: "Копировать",
-        copied: "Скопировано",
-        like: "Нравится",
-        dislike: "Не нравится",
-        report: "Пожаловаться",
-        reported: "Отправлено",
-        speak: "Озвучить"
-      }
+      ar: { history: "سجل المحادثات", title: "المساعد الذكي", settings: "الإعدادات", lang: "لغة الواجهة والصوت", theme: "مظهر التطبيق", user: "اسم المستخدم", newChat: "+ محادثة جديدة", placeholder: "اكتب رسالتك هنا...", copy: "نسخ", copied: "تم", speak: "نطق", like: "إعجاب", dislike: "لم يعجبني", report: "بلاغ", dark: "الوضع الداكن", light: "الوضع الفاتح", save: "حفظ", cancel: "إلغاء" },
+      en: { history: "Chat History", title: "Smart Assistant", settings: "Settings", lang: "Interface & Audio Language", theme: "App Theme", user: "User Name", newChat: "+ New Chat", placeholder: "Type your message here...", copy: "Copy", copied: "Copied", speak: "Speak", like: "Like", dislike: "Dislike", report: "Report", dark: "Dark Mode", light: "Light Mode", save: "Save", cancel: "Cancel" },
+      fr: { history: "Historique", title: "Assistant Intelligent", settings: "Paramètres", lang: "Langue", theme: "Thème", user: "Utilisateur", newChat: "+ Nouvelle", placeholder: "Écrivez votre message...", copy: "Copier", copied: "Copié", speak: "Parler", like: "Aimer", dislike: "Je n'aime pas", report: "Signaler", dark: "Sombre", light: "Clair", save: "Enregistrer", cancel: "Annuler" },
+      es: { history: "Historial", title: "Asistente Inteligente", settings: "Ajustes", lang: "Idioma", theme: "Tema", user: "Nombre", newChat: "+ Nueva", placeholder: "Escribe tu mensaje...", copy: "Copiar", copied: "Copiado", speak: "Hablar", like: "Me gusta", dislike: "No me gusta", report: "Reportar", dark: "Oscuro", light: "Claro", save: "Guardar", cancel: "Cancelar" },
+      ru: { history: "История", title: "Умный помощник", settings: "Настройки", lang: "Язык", theme: "Тема", user: "Имя", newChat: "+ Новый чат", placeholder: "Введите сообщение...", copy: "Копировать", copied: "Скопировано", speak: "Озвучить", like: "Нравится", dislike: "Не нравится", report: "Жалоба", dark: "Темная", light: "Светлая", save: "Сохранить", cancel: "Отмена" }
     };
 
     let currentLang = localStorage.getItem('app_lang') || 'ar';
     let isMuted = false;
-    let userName = localStorage.getItem('user_name') || 'مستخدم';
-    let historySessions = JSON.parse(localStorage.getItem('chat_history_sessions') || '[]');
+    let historySessions = JSON.parse(localStorage.getItem('chat_history') || '[]');
 
+    // إدارة النطق
+    const langVoiceMap = { ar: 'ar-SA', en: 'en-US', fr: 'fr-FR', es: 'es-ES', ru: 'ru-RU' };
+    
+    function speak(text) {
+      if (isMuted || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = langVoiceMap[currentLang] || 'ar-SA';
+      utterance.rate = 1.0;
+      
+      // اختيار صوت ملائم إذا أمكن
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoice = voices.find(v => v.lang.startsWith(currentLang)) || voices[0];
+      if (preferredVoice) utterance.voice = preferredVoice;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // إدارة الثيم (مظهر التطبيق)
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        document.body.classList.add('light-mode');
+      } else {
+        document.body.classList.remove('light-mode');
+      }
+      localStorage.setItem('app_theme', theme);
+    }
+
+    // إدارة اللغة
     function applyLanguage(lang) {
       currentLang = lang;
       localStorage.setItem('app_lang', lang);
       document.documentElement.lang = lang;
-      document.documentElement.dir = (lang === 'ar' || lang === 'he') ? 'rtl' : 'ltr';
+      document.documentElement.dir = (lang === 'ar' || lang === 'ru') ? 'rtl' : 'ltr';
 
       const t = translations[lang];
-      document.getElementById('label-app-title').textContent = t.title;
-      document.getElementById('sendBtn').textContent = t.send;
-      document.getElementById('newChatBtn').textContent = t.newChat;
-      document.getElementById('label-settings-title').textContent = t.settingsTitle;
-      document.getElementById('label-lang').textContent = t.lang;
-      document.getElementById('label-account-title').textContent = t.account;
-      document.getElementById('label-endpoint').textContent = t.endpoint;
+      document.getElementById('txt-history').textContent = t.history;
+      document.getElementById('txt-title').textContent = t.title;
+      document.getElementById('txt-settings').textContent = t.settings;
+      document.getElementById('txt-lang-label').textContent = t.lang;
+      document.getElementById('txt-theme-label').textContent = t.theme;
+      document.getElementById('txt-user-label').textContent = t.user;
       document.getElementById('input').placeholder = t.placeholder;
-      document.getElementById('label-history-title').textContent = t.history;
+      document.getElementById('saveSettingsBtn').textContent = t.save;
+      document.getElementById('closeSettingsBtn').textContent = t.cancel;
 
-      updateMessageToolsLanguage();
-    }
-
-    function updateMessageToolsLanguage() {
-      const t = translations[currentLang];
-      document.querySelectorAll('.msg .toolbar-btn').forEach(btn => {
-        const type = btn.dataset.type;
-        if(type === 'copy') btn.innerHTML = '📋 ' + t.copy;
+      // تحديث النصوص في الرسائل الحالية
+      document.querySelectorAll('.msg.assistant').forEach(msg => {
+        updateMessageToolbarText(msg, t);
       });
     }
 
-    // Speech setup
-    function speak(text) {
-      if (isMuted || !('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+    function updateMessageToolbarText(msgDiv, t) {
+      const toolbar = msgDiv.querySelector('.message-toolbar');
+      if (!toolbar) return;
       
-      // Attempt generic matching for language
-      const langMap = { ar: 'ar-SA', en: 'en-US', fr: 'fr-FR', es: 'es-ES', ru: 'ru-RU' };
-      u.lang = langMap[currentLang] || 'ar-SA';
+      const text = msgDiv.dataset.text;
+      toolbar.innerHTML = '';
       
-      window.speechSynthesis.speak(u);
-    }
-
-    document.getElementById('soundToggleBtn').addEventListener('click', (e) => {
-      isMuted = !isMuted;
-      e.target.textContent = isMuted ? '🔇' : '🔊';
-      if(isMuted) window.speechSynthesis.cancel();
-    });
-
-    // Sidebar mechanics
-    const sidebar = document.getElementById('sidebar');
-    document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
-      sidebar.classList.toggle('hidden');
-    });
-
-    function saveSessionToHistory() {
-      const msgs = Array.from(document.querySelectorAll('.msg.user'));
-      if(msgs.length === 0) return;
-      const lastMsg = msgs[msgs.length - 1].textContent;
-
-      const newSession = {
-        id: Date.now(),
-        title: lastMsg.substring(0, 30) (msgs.length - 1].textContent;
-
-      const newSession = {
-        id: Date.now(),
-        title: lastMsg.substring(0, 30) + '...',
-        messages: Array.from(document.getElementById('messages').children).map(c => ({
-          role: c.classList.contains('user') ? 'user' : 'assistant',
-          text: c.firstChild.textContent
-        }))
+      // زر النسخ
+      const copyBtn = document.createElement('button');
+      copyBtn.className = 'toolbar-btn';
+      copyBtn.innerHTML = '📋 ' + t.copy;
+      copyBtn.onclick = () => {
+        navigator.clipboard.writeText(text);
+        copyBtn.textContent = '✓ ' + t.copied;
+        setTimeout(() => copyBtn.innerHTML = '📋 ' + t.copy, 2000);
       };
 
-      historySessions.unshift(newSession);
-      historySessions = historySessions.slice(0, 50);
-      localStorage.setItem('chat_history_sessions', JSON.stringify(historySessions));
-      renderHistorySidebar();
+      // زر النطق
+      const speakBtn = document.createElement('button');
+      speakBtn.className = 'toolbar-btn';
+      speakBtn.innerHTML = '🔊 ' + t.speak;
+      speakBtn.onclick = () => speak(text);
+
+      // أزرار التفاعل
+      const likeBtn = document.createElement('button');
+      likeBtn.className = 'toolbar-btn';
+      likeBtn.innerHTML = '👍 ' + t.like;
+      likeBtn.onclick = () => { likeBtn.classList.toggle('active'); dislikeBtn.classList.remove('active'); };
+
+      const dislikeBtn = document.createElement('button');
+      dislikeBtn.className = 'toolbar-btn';
+      dislikeBtn.innerHTML = '👎 ' + t.dislike;
+      dislikeBtn.onclick = () => { dislikeBtn.classList.toggle('active'); likeBtn.classList.remove('active'); };
+
+      const reportBtn = document.createElement('button');
+      reportBtn.className = 'toolbar-btn';
+      reportBtn.innerHTML = '⚠️ ' + t.report;
+      reportBtn.onclick = () => alert('تم إرسال البلاغ.');
+
+      toolbar.append(copyBtn, speakBtn, likeBtn, dislikeBtn, reportBtn);
     }
 
-    function renderHistorySidebar() {
+    // رسم الرسائل
+    function appendMessage(text, role) {
+      const box = document.getElementById('messages');
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `msg ${role}`;
+      msgDiv.dataset.text = text;
+
+      const content = document.createElement('div');
+      content.textContent = text;
+      msgDiv.appendChild(content);
+
+      if (role === 'assistant') {
+        updateMessageToolbarText(msgDiv, translations[currentLang]);
+        speak(text);
+      }
+
+      box.appendChild(msgDiv);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // معالجة الإرسال
+    document.getElementById('chat').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendMessage(text, 'user');
+      input.value = '';
+
+      // محاكاة الرد من المساعد
+      setTimeout(() => {
+        const reply = "مرحباً! أنا هنا للمساعدة. كيف يمكنني دعمك اليوم؟";
+        appendMessage(reply, 'assistant');
+        saveHistory(text, reply);
+      }, 500);
+    });
+
+    // السجل
+    function saveHistory(userTxt, aiTxt) {
+      const session = { id: Date.now(), title: userTxt.substring(0, 20), messages: [{ role: 'user', text: userTxt }, { role: 'assistant', text: aiTxt }] };
+      historySessions.unshift(session);
+      historySessions = historySessions.slice(0, 30);
+      localStorage.setItem('chat_history', JSON.stringify(historySessions));
+      renderSidebar();
+    }
+
+    function renderSidebar() {
       const list = document.getElementById('historyList');
       list.innerHTML = '';
       historySessions.forEach(s => {
         const item = document.createElement('div');
         item.className = 'history-item';
         item.textContent = s.title;
-        item.onclick = () => loadSession(s);
+        item.onclick = () => {
+          document.getElementById('messages').innerHTML = '';
+          s.messages.forEach(m => appendMessage(m.text, m.role));
+        };
         list.appendChild(item);
       });
     }
 
-    function loadSession(session) {
+    // الأحداث (Events)
+    document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('hidden');
+    });
+
+    document.getElementById('soundToggleBtn').addEventListener('click', (e) => {
+      isMuted = !isMuted;
+      e.target.textContent = isMuted ? '🔇' : '🔊';
+      if (isMuted) window.speechSynthesis.cancel();
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const currentTheme = localStorage.getItem('app_theme') || 'dark';
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      applyTheme(newTheme);
+    });
+
+    document.getElementById('newChatBtn').addEventListener('click', () => {
       document.getElementById('messages').innerHTML = '';
-      session.messages.forEach(m => appendUI(m.text, m.role, false));
-    }
-
-    function appendUI(text, role, autoSave = true) {
-      const box = document.getElementById('messages');
-      const msgDiv = document.createElement('div');
-      msgDiv.className = `msg ${role}`;
-
-      const content = document.createElement('div');
-      content.textContent = text;
-      msgDiv.appendChild(content);
-
-      if(role === 'assistant') {
-        const t = translations[currentLang];
-        const toolbar = document.createElement('div');
-        toolbar.className = 'message-toolbar';
-
-        const copyBtn = document.createElement('button');
-        copyBtn.className = 'toolbar-btn';
-        copyBtn.dataset.type = 'copy';
-        copyBtn.innerHTML = '📋 ' + t.copy;
-        copyBtn.onclick = () => {
-          navigator.clipboard.writeText(text);
-          copyBtn.textContent = '✔️ ' + t.copied;
-          setTimeout(() => copyBtn.innerHTML = '📋 ' + t.copy, 2000);
-        };
-
-        const speakBtn = document.createElement('button');
-        speakBtn.className = 'toolbar-btn';
-        speakBtn.innerHTML = '🔊 ' + t.speak;
-        speakBtn.onclick = () => speak(text);
-
-        toolbar.append(copyBtn, speakBtn);
-        msgDiv.appendChild(toolbar);
-        speak(text);
-      }
-
-      box.appendChild(msgDiv);
-      box.scrollTop = box.scrollHeight;
-      if(autoSave) saveSessionToHistory();
-    }
-
-    document.getElementById('chat').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = document.getElementById('input');
-      const text = input.value.trim();
-      if(!text) return;
-      input.value = '';
-
-      appendUI(text, 'user');
-
-      // Simulating assistant response
-      setTimeout(() => {
-        appendUI("هذه محاكية للرد بناءً على إعداداتك.", "assistant");
-      }, 500);
     });
 
     document.getElementById('settingsBtn').addEventListener('click', () => {
       document.getElementById('langSelect').value = currentLang;
-      document.getElementById('userNameInput').value = userName;
-      document.getElementById('endpoint').value = localStorage.getItem('endpoint') || '';
-      document.getElementById('settings').showModal();
+      document.getElementById('themeSelect').value = localStorage.getItem('app_theme') || 'dark';
+      document.getElementById('userNameInput').value = localStorage.getItem('user_name') || '';
+      document.getElementById('settingsDialog').showModal();
     });
 
-    document.getElementById('settings').addEventListener('close', (e) => {
-      if (document.getElementById('settings').returnValue === 'save') {
-        applyLanguage(document.getElementById('langSelect').value);
-        userName = document.getElementById('userNameInput').value;
-        localStorage.setItem('user_name', userName);
-        localStorage.setItem('endpoint', document.getElementById('endpoint').value);
-      }
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+      document.getElementById('settingsDialog').close();
     });
 
-    document.getElementById('newChatBtn').addEventListener('click', () => {
-      saveSessionToHistory();
-      document.getElementById('messages').innerHTML = '';
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      applyLanguage(document.getElementById('langSelect').value);
+      applyTheme(document.getElementById('themeSelect').value);
+      localStorage.setItem('user_name', document.getElementById('userNameInput').value);
+      document.getElementById('settingsDialog').close();
     });
 
-    // Init
+    // التهيئة
     applyLanguage(currentLang);
-    renderHistorySidebar();
+    applyTheme(localStorage.getItem('app_theme') || 'dark');
+    renderSidebar();
   </script>
 </body>
 </html>
